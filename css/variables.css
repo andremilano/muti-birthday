@@ -1,0 +1,122 @@
+/* ============================================================
+   variables.css — Design tokens & global reset
+   Ubah warna tema di sini (:root)
+   ============================================================ */
+
+/* ── Color Tokens — Birthday Dinner (Gold × Midnight) ── */
+:root {
+  /* Primary accent: warm gold */
+  --rose:        #e8a020;
+  --rose-dark:   #c07810;
+  --rose-light:  #ffd98a;
+
+  /* Neutrals */
+  --cream:       #fdf6e3;
+  --gold:        #f0c040;
+  --deep:        #0d0a04;
+
+  /* Backgrounds */
+  --blush:       #2a1f00;
+  --petal:       #1a1200;
+
+  /* Shadows */
+  --shadow-glow-rose: 0 0 30px #e8a02030;
+  --shadow-glow-gold: 0 4px 20px #f0c04060;
+  --shadow-dark:      0 20px 60px #00000090;
+
+  /* Transitions */
+  --ease-smooth:     cubic-bezier(.4, 0, .2, 1);
+  --transition-fast: 0.2s;
+  --transition-med:  0.3s;
+  --transition-slow: 0.7s;
+}
+
+/* ── Reset ── */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ── Base Body ── */
+body {
+  background: var(--deep);
+  font-family: 'Cormorant Garamond', serif;
+  overflow-x: hidden;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='20'%3E%F0%9F%8E%82%3C/text%3E%3C/svg%3E"), auto;
+}
+
+/* ── Shared Section Layout ── */
+section {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Canvas (particles background) ── */
+#canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Falling Petals ── */
+.petal {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  font-size: 1.2rem;
+  animation: fall-petal linear infinite;
+  opacity: 0.6;
+}
+
+/* ── Scroll Reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── Shared Section Label ── */
+.section-label {
+  font-family: 'Dancing Script', cursive;
+  color: var(--gold);
+  font-size: 1.1rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ── Shared Divider ── */
+.divider {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1rem;
+  letter-spacing: 0.3em;
+  margin: 1.5rem 0;
+}
+
+/* ── Footer ── */
+footer {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  color: #ffffff30;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.85rem;
+}
+
+footer span { color: var(--rose); }

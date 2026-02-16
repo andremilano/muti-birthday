@@ -1,0 +1,163 @@
+/* ============================================================
+   components.css — UI components reusable
+   music player · buttons · celebration overlay
+   ============================================================ */
+
+/* ────────────────────────────────────────
+   MUSIC PLAYER  (fixed top-right)
+──────────────────────────────────────── */
+.music-player {
+  position: fixed;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 100;
+  background: #161000cc;
+  backdrop-filter: blur(10px);
+  border: 1px solid #e8a02040;
+  border-radius: 50px;
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  cursor: pointer;
+  transition: all var(--transition-med);
+  user-select: none;
+}
+
+.music-player:hover {
+  background: #2a1f00dd;
+  border-color: var(--rose);
+}
+
+.music-btn {
+  font-size: 1.1rem;
+  transition: transform var(--transition-fast);
+}
+
+.music-player:hover .music-btn { transform: scale(1.2); }
+
+.music-waves {
+  display: flex;
+  gap: 3px;
+  align-items: flex-end;
+  height: 16px;
+}
+
+.music-waves span {
+  display: block;
+  width: 3px;
+  background: var(--rose);
+  border-radius: 2px;
+  animation: wave 0.8s ease-in-out infinite;
+}
+
+.music-waves span:nth-child(1) { height: 6px;  animation-delay: 0s; }
+.music-waves span:nth-child(2) { height: 12px; animation-delay: 0.15s; }
+.music-waves span:nth-child(3) { height: 8px;  animation-delay: 0.3s; }
+.music-waves span:nth-child(4) { height: 14px; animation-delay: 0.1s; }
+.music-waves span:nth-child(5) { height: 6px;  animation-delay: 0.25s; }
+
+.music-waves.paused span { animation-play-state: paused; }
+
+.music-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.75rem;
+  color: var(--rose-light);
+  white-space: nowrap;
+}
+
+/* ────────────────────────────────────────
+   BUTTONS
+──────────────────────────────────────── */
+.btn-yes {
+  padding: 1rem 2.8rem;
+  background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  cursor: pointer;
+  box-shadow: 0 8px 30px #e8a02060;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-yes::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--gold), var(--rose));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity var(--transition-med);
+}
+
+.btn-yes:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 40px #e8a02090;
+}
+
+.btn-yes:hover::after { opacity: 1; }
+
+.btn-no {
+  padding: 0.8rem 2rem;
+  background: transparent;
+  color: var(--rose-light);
+  border: 1px solid #e8a02050;
+  border-radius: 50px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all var(--transition-med);
+  position: absolute;
+}
+
+.btn-no:hover {
+  color: #888;
+  border-color: #88888850;
+}
+
+/* ────────────────────────────────────────
+   CELEBRATION OVERLAY
+──────────────────────────────────────── */
+#celebration {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: radial-gradient(ellipse at center, #1a1400 0%, #0d0a04 70%);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+
+#celebration .cel-hearts {
+  font-size: 4rem;
+  animation: heartbeat 1s infinite;
+}
+
+#celebration h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 8vw, 4rem);
+  color: var(--cream);
+  margin: 1rem 0;
+  text-shadow: 0 0 40px var(--gold), 0 0 80px var(--rose);
+}
+
+#celebration p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--rose-light);
+  margin-bottom: 2rem;
+  white-space: pre-line;
+}
+
+#celebration .btn-yes {
+  animation: heartbeat 1.5s infinite;
+}
